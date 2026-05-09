@@ -29,8 +29,12 @@ const server = http.createServer(app);
 // SOCKET.IO
 const io = new Server(server, {
   cors: {
-    origin: "http://localhost:5173",
+    origin: [
+      "http://localhost:5173",
+      "https://safeher-frontend.onrender.com",
+    ],
     methods: ["GET", "POST"],
+    credentials: true,
   },
 });
 
@@ -42,11 +46,13 @@ connectDB();
 
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: [
+      "http://localhost:5173",
+      "https://safeher-frontend.onrender.com",
+    ],
     credentials: true,
   }),
 );
-
 app.use(express.json());
 
 // ROUTES
